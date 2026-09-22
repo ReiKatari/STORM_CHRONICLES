@@ -632,6 +632,18 @@ export default function CombatCanvas() {
         ctx.restore();
       }
 
+      // Hero Elemental Aura
+      ctx.save();
+      const heroAura = ctx.createRadialGradient(0, 0, 30, 0, 0, 95);
+      heroAura.addColorStop(0, `${heroColor}66`);
+      heroAura.addColorStop(0.6, `${heroColor}22`);
+      heroAura.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = heroAura;
+      ctx.beginPath();
+      ctx.arc(0, 0, 95, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
       const heroImg = heroClass?.artSrc ? getImageAsset(heroClass.artSrc) : null;
       const size = 160;
 
@@ -642,15 +654,50 @@ export default function CombatCanvas() {
         ctx.clip();
         ctx.drawImage(heroImg, -size / 2, -size / 2, size, size);
         ctx.restore();
+
+        // Ornate Runic Border Frame
+        ctx.save();
+        ctx.strokeStyle = heroColor;
+        ctx.lineWidth = 4;
+        ctx.shadowColor = heroColor;
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.arc(0, 0, size / 2, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Inner Golden Accent Ring
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.75)';
+        ctx.lineWidth = 1.5;
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.arc(0, 0, size / 2 - 3, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Rotating Runic Marks on Hero Frame
+        ctx.save();
+        ctx.rotate(time.current * 0.45);
+        const heroRunes = ['✦', '✧', '⚡', '✧', '✦', '✧', '⚡', '✧'];
+        ctx.font = "11px sans-serif";
+        ctx.fillStyle = '#fef08a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i < heroRunes.length; i++) {
+          const a = (Math.PI * 2 * i) / heroRunes.length;
+          ctx.fillText(heroRunes[i], Math.cos(a) * (size / 2 + 7), Math.sin(a) * (size / 2 + 7));
+        }
+        ctx.restore();
+
+        ctx.restore();
       } else {
         ctx.font = "95px 'Century Gothic', CenturyGothic, sans-serif";
         ctx.textAlign = 'center';
         ctx.fillText(heroClass?.icon ?? '🧝', 0, 26);
       }
 
-      // Floating Weapon with Attack Swing Arc
+      // Floating Weapon with Attack Swing Arc & Energy Blade Trail
       const wBob = Math.cos(time.current * 4) * 5;
-      const wRot = playerLunge.current > 0 ? Math.sin((playerLunge.current / 0.22) * Math.PI) * -0.8 : 0;
+      const isAttacking = playerLunge.current > 0 || attackPhase > 0.08;
+      const wRot = isAttacking ? Math.sin((playerLunge.current / 0.22) * Math.PI) * -0.9 : 0;
       ctx.save();
       ctx.translate(85, -20 + wBob);
       ctx.rotate(wRot);
@@ -659,6 +706,19 @@ export default function CombatCanvas() {
       ctx.shadowColor = heroColor;
       ctx.shadowBlur = 14;
       ctx.fillText(weaponIcon, 0, 0);
+
+      // Slashing Crescent Energy Wave Arc
+      if (isAttacking) {
+        ctx.save();
+        ctx.strokeStyle = '#00f0ff';
+        ctx.shadowColor = '#00f0ff';
+        ctx.shadowBlur = 20;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(-20, 0, 75, -Math.PI * 0.45, Math.PI * 0.45);
+        ctx.stroke();
+        ctx.restore();
+      }
       ctx.restore();
 
       ctx.restore();
@@ -874,13 +934,17 @@ export default function CombatCanvas() {
         ctx.restore();
       }
 
-      // Monster Character
+      // Monster Character with Squash & Stretch and Hit Flash
       ctx.save();
       ctx.translate(mx + mHitShake, my + mBob);
 
+      const mScaleX = monsterHit.current > 0 ? 1.15 : (1 + Math.sin(time.current * 2.5) * 0.02);
+      const mScaleY = monsterHit.current > 0 ? 0.88 : (1 - Math.sin(time.current * 2.5) * 0.02);
+      ctx.scale(mScaleX, mScaleY);
+
       if (monsterHit.current > 0) {
         ctx.fillStyle = '#ffffff';
-        ctx.filter = 'brightness(2.8)';
+        ctx.filter = 'brightness(3.4)';
       }
 
       // Check image artwork
@@ -893,6 +957,17 @@ export default function CombatCanvas() {
         ctx.arc(0, -mSize / 4, mSize / 2, 0, Math.PI * 2);
         ctx.clip();
         ctx.drawImage(mImg, -mSize / 2, -mSize * 0.75, mSize, mSize);
+        ctx.restore();
+
+        // Monster Glowing Runic Frame
+        ctx.save();
+        ctx.strokeStyle = mDef.color;
+        ctx.lineWidth = isBoss ? 4.5 : 3;
+        ctx.shadowColor = mDef.color;
+        ctx.shadowBlur = isBoss ? 20 : 12;
+        ctx.beginPath();
+        ctx.arc(0, -mSize / 4, mSize / 2, 0, Math.PI * 2);
+        ctx.stroke();
         ctx.restore();
       } else {
         ctx.font = `${isBoss ? 130 : 100}px 'Century Gothic', CenturyGothic, sans-serif`;
