@@ -36,7 +36,6 @@ export interface LabyrinthCell {
   monsterName?: string;
   monsterHp?: number;
   monsterMaxHp?: number;
-  monsterAttackTimer?: number;
   hitFlashTimer?: number;
   chestTier?: RarityId;
   shrineBuff?: { name: string; icon: string; desc: string };
@@ -77,6 +76,18 @@ interface DungeonState {
 }
 
 const TILE_SIZE = 64;
+
+const pixelImageCache: Record<string, HTMLImageElement> = {};
+
+function getPixelAsset(src: string): HTMLImageElement | null {
+  if (!src) return null;
+  if (!pixelImageCache[src]) {
+    const img = new Image();
+    img.src = src;
+    pixelImageCache[src] = img;
+  }
+  return pixelImageCache[src].complete && pixelImageCache[src].naturalWidth > 0 ? pixelImageCache[src] : null;
+}
 
 function generateProceduralLabyrinth(size: number, diff: LabyrinthDifficulty): DungeonState {
   const actualSize = size % 2 === 0 ? size + 1 : size;
@@ -161,7 +172,7 @@ function generateProceduralLabyrinth(size: number, diff: LabyrinthDifficulty): D
   bossCell.monsterType = 'boss';
   bossCell.monsterName = 'Минотавр Бездны';
   const bossHpMult = diff === 'mythic' ? 5.5 : diff === 'heroic' ? 3.5 : 2.0;
-  bossCell.monsterHp = Math.round(2400 * bossHpMult);
+  bossCell.monsterHp = Math.round(2600 * bossHpMult);
   bossCell.monsterMaxHp = bossCell.monsterHp;
 
   // Place Levers to unlock boss gate
@@ -222,7 +233,7 @@ function generateProceduralLabyrinth(size: number, diff: LabyrinthDifficulty): D
     c.monsterType = isEye ? 'eyeball' : 'skeleton';
     c.monsterName = isEye ? 'Око Тьмы' : 'Скелет-Воин';
     const hpMult = diff === 'mythic' ? 3.0 : diff === 'heroic' ? 1.8 : 1.0;
-    c.monsterHp = Math.round((isEye ? 650 : 850) * hpMult);
+    c.monsterHp = Math.round((isEye ? 700 : 900) * hpMult);
     c.monsterMaxHp = c.monsterHp;
   }
 
@@ -263,7 +274,7 @@ function generateProceduralLabyrinth(size: number, diff: LabyrinthDifficulty): D
   };
 }
 
-function updateVisibility(grid: LabyrinthCell[][], px: number, py: number, radius = 3.5) {
+function updateVisibility(grid: LabyrinthCell[][], px: number, py: number, radius = 3.6) {
   const size = grid.length;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
@@ -284,7 +295,7 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
   const [difficulty, setDifficulty] = useState<LabyrinthDifficulty>('normal');
   const [dungeon, setDungeon] = useState<DungeonState>(() => {
     const d = generateProceduralLabyrinth(11, 'normal');
-    updateVisibility(d.grid, d.playerX, d.playerY, 3.5);
+    updateVisibility(d.grid, d.playerX, d.playerY, 3.6);
     return d;
   });
 
@@ -305,6 +316,20 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
   const classId = useGame(s => s.classId || 'paladin');
   const heroClass = getClassById(classId);
   const derived = useGame(s => s.derived) || computeDerived(level, useGame.getState().stats, useGame.getState().equipment, useGame.getState().talents);
+
+  // Preload authentic pixel art sprites
+  useEffect(() => {
+    getPixelAsset('/pixel/floor.jpg');
+    getPixelAsset('/pixel/wall.png');
+    getPixelAsset('/pixel/warrior.png');
+    getPixelAsset('/pixel/mage.png');
+    getPixelAsset('/pixel/rogue.png');
+    getPixelAsset('/pixel/skeleton.png');
+    getPixelAsset('/pixel/eyeball.png');
+    getPixelAsset('/pixel/minotaur.png');
+    getPixelAsset('/pixel/chest.png');
+    getPixelAsset('/pixel/barrel.png');
+  }, []);
 
   // Keyboard handlers
   useEffect(() => {
@@ -357,7 +382,7 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
   const startNewDungeon = useCallback((sz: 9 | 11 | 13, diff: LabyrinthDifficulty) => {
     sound.playSpell();
     const d = generateProceduralLabyrinth(sz, diff);
-    updateVisibility(d.grid, d.playerX, d.playerY, 3.5);
+    updateVisibility(d.grid, d.playerX, d.playerY, 3.6);
     setDungeon(d);
     setLootModal(null);
     setVictoryModal(false);
@@ -392,18 +417,18 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
       targetCell.barrelBroken = true;
       sound.playBarrel();
       shakeRef.current = 6;
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 18; i++) {
         addParticle(
           tx * TILE_SIZE + TILE_SIZE / 2,
           ty * TILE_SIZE + TILE_SIZE / 2,
           '#b45309',
-          (Math.random() - 0.5) * 160,
-          (Math.random() - 0.5) * 160,
+          (Math.random() - 0.5) * 180,
+          (Math.random() - 0.5) * 180,
           4,
           0.6
         );
       }
-      const goldDrop = Math.floor(150 + Math.random() * 250);
+      const goldDrop = Math.floor(180 + Math.random() * 320);
       d.goldFound += goldDrop;
       useGame.setState(s => ({ gold: s.gold + goldDrop }));
       addFloatingText(tx * TILE_SIZE + TILE_SIZE / 2, ty * TILE_SIZE, `+${goldDrop} зол.`, '#facc15');
@@ -417,7 +442,7 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
       d.chestsOpened++;
       sound.playChest();
       shakeRef.current = 8;
-      const goldReward = level * 800 + Math.floor(Math.random() * 1200);
+      const goldReward = level * 850 + Math.floor(Math.random() * 1250);
       const r = targetCell.chestTier || 'rare';
       const item = generateItem(level, r);
       d.goldFound += goldReward;
@@ -427,15 +452,15 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
         inventory: [...s.inventory, item],
       }));
 
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < 35; i++) {
         addParticle(
           tx * TILE_SIZE + TILE_SIZE / 2,
           ty * TILE_SIZE + TILE_SIZE / 2,
           '#fbbf24',
-          (Math.random() - 0.5) * 220,
-          (Math.random() - 0.5) * 220,
+          (Math.random() - 0.5) * 240,
+          (Math.random() - 0.5) * 240,
           4,
-          0.8
+          0.85
         );
       }
 
@@ -454,7 +479,6 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
       addFloatingText(tx * TILE_SIZE + TILE_SIZE / 2, ty * TILE_SIZE, 'Рычаг активирован!', '#38bdf8');
 
       if (d.leversPulled >= d.leversCount) {
-        // Unlock all gates
         for (let y = 0; y < d.size; y++) {
           for (let x = 0; x < d.size; x++) {
             if (d.grid[y][x].type === 'gate') {
@@ -495,23 +519,23 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
     if ((targetCell.type === 'enemy' || targetCell.type === 'boss') && !targetCell.cleared) {
       sound.playHit();
       shakeRef.current = targetCell.type === 'boss' ? 14 : 9;
-      targetCell.hitFlashTimer = 0.2;
+      targetCell.hitFlashTimer = 0.22;
 
       const isCrit = Math.random() < derived.critChance / 100;
       const rawDmg = Math.round(derived.dmgMin + Math.random() * (derived.dmgMax - derived.dmgMin));
       const buffMult = activeBuff ? 1.5 : 1.0;
       const finalDmg = Math.round(rawDmg * (isCrit ? derived.critMult : 1.0) * buffMult);
 
-      targetCell.monsterHp = Math.max(0, (targetCell.monsterHp || 500) - finalDmg);
+      targetCell.monsterHp = Math.max(0, (targetCell.monsterHp || 600) - finalDmg);
 
-      // Hit particles
-      for (let i = 0; i < 20; i++) {
+      // Hit sparks
+      for (let i = 0; i < 22; i++) {
         addParticle(
           tx * TILE_SIZE + TILE_SIZE / 2,
           ty * TILE_SIZE + TILE_SIZE / 2,
           isCrit ? '#facc15' : '#ef4444',
-          (Math.random() - 0.5) * 200,
-          (Math.random() - 0.5) * 200,
+          (Math.random() - 0.5) * 220,
+          (Math.random() - 0.5) * 220,
           4,
           0.5
         );
@@ -568,7 +592,7 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
       d.moving = true;
       d.walkTimer += dt * 8;
 
-      const speed = 190 * dt;
+      const speed = 195 * dt;
       let nextRealX = d.realX + dx * speed;
       let nextRealY = d.realY + dy * speed;
 
@@ -590,11 +614,11 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
         d.realY = nextRealY;
         d.playerX = targetCellX;
         d.playerY = targetCellY;
-        updateVisibility(d.grid, d.playerX, d.playerY, 3.5);
+        updateVisibility(d.grid, d.playerX, d.playerY, 3.6);
 
         // Footstep dust
         if (Math.random() < 0.2) {
-          addParticle(d.realX, d.realY + 12, '#64748b', (Math.random() - 0.5) * 20, -10, 2.5, 0.4);
+          addParticle(d.realX, d.realY + 14, '#64748b', (Math.random() - 0.5) * 20, -10, 2.5, 0.4);
         }
       }
     } else {
@@ -628,6 +652,9 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
         return;
       }
 
+      // Enable crisp pixel art rendering
+      ctx.imageSmoothingEnabled = false;
+
       const d = dungeon;
       const W = canvas.width;
       const H = canvas.height;
@@ -649,7 +676,19 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
 
       ctx.translate(-targetCamX + sx, -targetCamY + sy);
 
-      // 1. Draw Floor Tiles
+      // Load Preloaded Assets
+      const floorImg = getPixelAsset('/pixel/floor.jpg');
+      const wallImg = getPixelAsset('/pixel/wall.png');
+      const chestImg = getPixelAsset('/pixel/chest.png');
+      const barrelImg = getPixelAsset('/pixel/barrel.png');
+      const skeletonImg = getPixelAsset('/pixel/skeleton.png');
+      const eyeballImg = getPixelAsset('/pixel/eyeball.png');
+      const minotaurImg = getPixelAsset('/pixel/minotaur.png');
+      const warriorImg = getPixelAsset('/pixel/warrior.png');
+      const mageImg = getPixelAsset('/pixel/mage.png');
+      const rogueImg = getPixelAsset('/pixel/rogue.png');
+
+      // 1. Draw Real Cobblestone Floor Tiles
       for (let y = 0; y < d.size; y++) {
         for (let x = 0; x < d.size; x++) {
           const cell = d.grid[y][x];
@@ -659,22 +698,20 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
           const cy = y * TILE_SIZE;
 
           if (cell.type !== 'wall') {
-            // Dark flagstone / cobblestone pattern
-            ctx.fillStyle = '#1c1e29';
-            ctx.fillRect(cx, cy, TILE_SIZE, TILE_SIZE);
-
-            ctx.strokeStyle = '#12141c';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(cx + 2, cy + 2, TILE_SIZE - 4, TILE_SIZE - 4);
-
-            // Subtle stone texture
-            ctx.fillStyle = (x + y) % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.12)';
-            ctx.fillRect(cx + 6, cy + 6, TILE_SIZE - 12, TILE_SIZE - 12);
+            if (floorImg) {
+              ctx.drawImage(floorImg, cx, cy, TILE_SIZE, TILE_SIZE);
+            } else {
+              ctx.fillStyle = '#1c1e29';
+              ctx.fillRect(cx, cy, TILE_SIZE, TILE_SIZE);
+              ctx.strokeStyle = '#12141c';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(cx + 2, cy + 2, TILE_SIZE - 4, TILE_SIZE - 4);
+            }
           }
         }
       }
 
-      // 2. Draw Walls & Wall-Mounted Torches
+      // 2. Draw Real 3D Stone Block Walls & Torches
       for (let y = 0; y < d.size; y++) {
         for (let x = 0; x < d.size; x++) {
           const cell = d.grid[y][x];
@@ -684,47 +721,37 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
           const cy = y * TILE_SIZE;
 
           if (cell.type === 'wall') {
-            // Isometric top-down brick wall with depth
-            ctx.fillStyle = '#262938';
-            ctx.fillRect(cx, cy, TILE_SIZE, TILE_SIZE - 10);
-
-            // Wall top cap
-            ctx.fillStyle = '#3a3f55';
-            ctx.fillRect(cx, cy, TILE_SIZE, 14);
-
-            // Wall front face bricks
-            ctx.strokeStyle = '#181a24';
-            ctx.lineWidth = 1.5;
-            ctx.strokeRect(cx, cy, TILE_SIZE, TILE_SIZE - 10);
-            ctx.beginPath();
-            ctx.moveTo(cx, cy + (TILE_SIZE - 10) / 2);
-            ctx.lineTo(cx + TILE_SIZE, cy + (TILE_SIZE - 10) / 2);
-            ctx.stroke();
+            if (wallImg) {
+              ctx.drawImage(wallImg, cx, cy, TILE_SIZE, TILE_SIZE);
+            } else {
+              ctx.fillStyle = '#262938';
+              ctx.fillRect(cx, cy, TILE_SIZE, TILE_SIZE - 10);
+              ctx.fillStyle = '#3a3f55';
+              ctx.fillRect(cx, cy, TILE_SIZE, 14);
+            }
 
             // Wall Torch
             if (cell.hasTorch) {
               const torchX = cx + TILE_SIZE / 2;
               const torchY = cy + TILE_SIZE / 2;
-              // Torch bracket
               ctx.fillStyle = '#78350f';
               ctx.fillRect(torchX - 3, torchY - 2, 6, 12);
 
-              // Torch flame
-              const flameSize = 5 + Math.sin(now * 0.01 + x) * 2;
-              const flameGrad = ctx.createRadialGradient(torchX, torchY - 6, 1, torchX, torchY - 6, flameSize * 2.5);
+              const flameSize = 6 + Math.sin(now * 0.01 + x) * 2;
+              const flameGrad = ctx.createRadialGradient(torchX, torchY - 6, 1, torchX, torchY - 6, flameSize * 3);
               flameGrad.addColorStop(0, '#fef08a');
               flameGrad.addColorStop(0.5, '#f97316');
               flameGrad.addColorStop(1, 'rgba(239,68,68,0)');
               ctx.fillStyle = flameGrad;
               ctx.beginPath();
-              ctx.arc(torchX, torchY - 6, flameSize * 2.5, 0, Math.PI * 2);
+              ctx.arc(torchX, torchY - 6, flameSize * 3, 0, Math.PI * 2);
               ctx.fill();
             }
           }
         }
       }
 
-      // 3. Draw Objects, Chests, Barrels, Gates, Levers, Shrines
+      // 3. Draw Authentic Props (Chests, Barrels, Gates, Levers, Shrines)
       for (let y = 0; y < d.size; y++) {
         for (let x = 0; x < d.size; x++) {
           const cell = d.grid[y][x];
@@ -761,22 +788,11 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
             ctx.fill();
           }
 
-          // Barrel
+          // Real Barrel Sprite
           if (cell.type === 'barrel') {
-            if (!cell.barrelBroken) {
-              ctx.fillStyle = '#78350f';
-              ctx.beginPath();
-              ctx.roundRect(cx - 14, cy - 16, 28, 32, 6);
-              ctx.fill();
-              ctx.strokeStyle = '#94a3b8';
-              ctx.lineWidth = 2;
-              ctx.stroke();
-              // Iron hoops
-              ctx.beginPath();
-              ctx.moveTo(cx - 14, cy - 6); ctx.lineTo(cx + 14, cy - 6);
-              ctx.moveTo(cx - 14, cy + 6); ctx.lineTo(cx + 14, cy + 6);
-              ctx.stroke();
-            } else {
+            if (!cell.barrelBroken && barrelImg) {
+              ctx.drawImage(barrelImg, cx - 22, cy - 25, 44, 50);
+            } else if (cell.barrelBroken) {
               ctx.fillStyle = '#451a03';
               ctx.beginPath();
               ctx.ellipse(cx, cy + 6, 16, 6, 0, 0, Math.PI * 2);
@@ -784,20 +800,16 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
             }
           }
 
-          // Chest
+          // Real Chest Sprite
           if (cell.type === 'chest') {
-            const r = rarityById(cell.chestTier || 'rare');
-            ctx.fillStyle = '#854d0e';
-            ctx.beginPath();
-            ctx.roundRect(cx - 18, cy - 12, 36, 24, 5);
-            ctx.fill();
-            ctx.strokeStyle = r.color;
-            ctx.lineWidth = 2.5;
-            ctx.stroke();
-
-            // Gold lock clasp
-            ctx.fillStyle = cell.cleared ? '#94a3b8' : '#fbbf24';
-            ctx.fillRect(cx - 4, cy - 2, 8, 8);
+            if (chestImg) {
+              const r = rarityById(cell.chestTier || 'rare');
+              ctx.save();
+              ctx.shadowColor = r.color;
+              ctx.shadowBlur = cell.cleared ? 0 : 12;
+              ctx.drawImage(chestImg, cx - 25, cy - 22, 50, 44);
+              ctx.restore();
+            }
           }
 
           // Shrine
@@ -807,7 +819,6 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
             ctx.ellipse(cx, cy + 8, 22, 10, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Floating crystal
             const floatOffset = Math.sin(now * 0.004) * 6;
             ctx.save();
             ctx.translate(cx, cy - 10 + floatOffset);
@@ -824,11 +835,10 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
             ctx.restore();
           }
 
-          // Monsters
+          // Monsters (Real 32-bit pixel sprites!)
           if ((cell.type === 'enemy' || cell.type === 'boss') && !cell.cleared) {
             ctx.save();
             const isBoss = cell.type === 'boss';
-            const mSize = isBoss ? 44 : 28;
 
             if (cell.hitFlashTimer && cell.hitFlashTimer > 0) {
               cell.hitFlashTimer = Math.max(0, cell.hitFlashTimer - dt);
@@ -836,118 +846,41 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
             }
 
             // Shadow
-            ctx.fillStyle = 'rgba(0,0,0,0.5)';
+            ctx.fillStyle = 'rgba(0,0,0,0.55)';
             ctx.beginPath();
-            ctx.ellipse(cx, cy + mSize / 2 + 4, mSize / 2, 6, 0, 0, Math.PI * 2);
+            ctx.ellipse(cx, cy + 22, isBoss ? 32 : 18, 8, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            if (cell.monsterType === 'eyeball') {
-              // Beholder Floating Eye
-              const eyeBob = Math.sin(now * 0.005 + x) * 4;
-              const eyeY = cy + eyeBob;
-
-              // Dark energy aura
-              const aura = ctx.createRadialGradient(cx, eyeY, 4, cx, eyeY, 26);
-              aura.addColorStop(0, 'rgba(168,85,247,0.8)');
-              aura.addColorStop(1, 'rgba(168,85,247,0)');
-              ctx.fillStyle = aura;
-              ctx.beginPath();
-              ctx.arc(cx, eyeY, 26, 0, Math.PI * 2);
-              ctx.fill();
-
-              // Eyeball body
-              ctx.fillStyle = '#4c1d95';
-              ctx.beginPath();
-              ctx.arc(cx, eyeY, 14, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.strokeStyle = '#a855f7';
-              ctx.lineWidth = 2;
-              ctx.stroke();
-
-              // Big Pupil
-              ctx.fillStyle = '#ffffff';
-              ctx.beginPath();
-              ctx.arc(cx, eyeY, 7, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.fillStyle = '#dc2626';
-              ctx.beginPath();
-              ctx.arc(cx, eyeY, 3.5, 0, Math.PI * 2);
-              ctx.fill();
-            } else if (isBoss) {
-              // Boss Minotaur
-              ctx.fillStyle = '#7f1d1d';
-              ctx.beginPath();
-              ctx.roundRect(cx - 20, cy - 22, 40, 44, 10);
-              ctx.fill();
-              ctx.strokeStyle = '#ef4444';
-              ctx.lineWidth = 3;
-              ctx.stroke();
-
-              // Horns
-              ctx.fillStyle = '#f59e0b';
-              ctx.beginPath();
-              ctx.moveTo(cx - 16, cy - 16);
-              ctx.lineTo(cx - 28, cy - 34);
-              ctx.lineTo(cx - 12, cy - 24);
-              ctx.fill();
-              ctx.beginPath();
-              ctx.moveTo(cx + 16, cy - 16);
-              ctx.lineTo(cx + 28, cy - 34);
-              ctx.lineTo(cx + 12, cy - 24);
-              ctx.fill();
-
-              // Red eyes
-              ctx.fillStyle = '#f87171';
-              ctx.fillRect(cx - 10, cy - 10, 5, 4);
-              ctx.fillRect(cx + 5, cy - 10, 5, 4);
-            } else {
-              // Skeleton Warrior
-              ctx.fillStyle = '#e2e8f0';
-              // Skull
-              ctx.beginPath();
-              ctx.arc(cx, cy - 8, 9, 0, Math.PI * 2);
-              ctx.fill();
-              // Eye sockets
-              ctx.fillStyle = '#22c55e';
-              ctx.fillRect(cx - 5, cy - 9, 3, 3);
-              ctx.fillRect(cx + 2, cy - 9, 3, 3);
-              // Spine & Ribs
-              ctx.strokeStyle = '#cbd5e1';
-              ctx.lineWidth = 2;
-              ctx.beginPath();
-              ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + 12);
-              ctx.moveTo(cx - 7, cy + 3); ctx.lineTo(cx + 7, cy + 3);
-              ctx.moveTo(cx - 6, cy + 8); ctx.lineTo(cx + 6, cy + 8);
-              ctx.stroke();
-              // Rusty sword
-              ctx.strokeStyle = '#78350f';
-              ctx.lineWidth = 2.5;
-              ctx.beginPath();
-              ctx.moveTo(cx + 10, cy + 4); ctx.lineTo(cx + 20, cy - 6);
-              ctx.stroke();
+            if (cell.monsterType === 'eyeball' && eyeballImg) {
+              const eyeBob = Math.sin(now * 0.005 + x) * 5;
+              ctx.drawImage(eyeballImg, cx - 32, cy - 32 + eyeBob, 64, 64);
+            } else if (isBoss && minotaurImg) {
+              ctx.drawImage(minotaurImg, cx - 45, cy - 45, 90, 90);
+            } else if (skeletonImg) {
+              ctx.drawImage(skeletonImg, cx - 28, cy - 36, 56, 72);
             }
 
             ctx.restore();
 
-            // Floating HP Bar over monster
-            const maxHp = cell.monsterMaxHp || 500;
+            // Floating HP Bar over monster (matches screenshot)
+            const maxHp = cell.monsterMaxHp || 600;
             const curHp = cell.monsterHp || 0;
             const hpRatio = Math.max(0, Math.min(1, curHp / maxHp));
-            const barW = isBoss ? 56 : 38;
+            const barW = isBoss ? 64 : 44;
             const barH = 5;
 
             ctx.fillStyle = 'rgba(0,0,0,0.85)';
-            ctx.fillRect(cx - barW / 2, cy - mSize - 8, barW, barH);
-            ctx.fillStyle = isBoss ? '#ef4444' : '#f97316';
-            ctx.fillRect(cx - barW / 2, cy - mSize - 8, barW * hpRatio, barH);
+            ctx.fillRect(cx - barW / 2, cy - (isBoss ? 48 : 38), barW, barH);
+            ctx.fillStyle = isBoss ? '#ef4444' : '#f87171';
+            ctx.fillRect(cx - barW / 2, cy - (isBoss ? 48 : 38), barW * hpRatio, barH);
             ctx.strokeStyle = '#000000';
             ctx.lineWidth = 1;
-            ctx.strokeRect(cx - barW / 2, cy - mSize - 8, barW, barH);
+            ctx.strokeRect(cx - barW / 2, cy - (isBoss ? 48 : 38), barW, barH);
           }
         }
       }
 
-      // 4. Draw Player Character
+      // 4. Draw Player Character (Real Pixel Hero Sprite)
       const px = d.realX;
       const py = d.realY;
 
@@ -957,49 +890,33 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
       // Player Shadow
       ctx.fillStyle = 'rgba(0,0,0,0.55)';
       ctx.beginPath();
-      ctx.ellipse(0, 14, 16, 7, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 16, 16, 7, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Flowing Crimson Cape
-      const capeWave = Math.sin(d.walkTimer) * 4;
-      ctx.fillStyle = '#dc2626';
-      ctx.beginPath();
-      ctx.moveTo(-10, -6);
-      ctx.lineTo(10, -6);
-      ctx.lineTo(12 + capeWave, 16);
-      ctx.lineTo(-12 + capeWave, 16);
-      ctx.closePath();
-      ctx.fill();
+      // Pick hero sprite based on class
+      const playerSprite = classId.includes('mage') || classId.includes('necro') ? mageImg : classId.includes('assassin') || classId.includes('ranger') ? rogueImg : warriorImg;
 
-      // Armor Body (Plate with Cyan Runes)
-      ctx.fillStyle = '#334155';
-      ctx.beginPath();
-      ctx.roundRect(-10, -10, 20, 22, 5);
-      ctx.fill();
-      ctx.strokeStyle = '#00f0ff';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      // Head & Helm
-      ctx.fillStyle = '#e2e8f0';
-      ctx.beginPath();
-      ctx.arc(0, -14, 8, 0, Math.PI * 2);
-      ctx.fill();
-      // Glowing Cyan Visor
-      ctx.fillStyle = '#00f0ff';
-      ctx.fillRect(-4, -15, 8, 2.5);
+      if (playerSprite) {
+        ctx.save();
+        if (d.facing === 'left') {
+          ctx.scale(-1, 1);
+        }
+        const walkBob = d.moving ? Math.sin(d.walkTimer) * 3 : 0;
+        ctx.drawImage(playerSprite, -26, -38 + walkBob, 52, 68);
+        ctx.restore();
+      }
 
       // Sword Swing Arc on Attack
       if (d.attackTimer > 0) {
         ctx.save();
         ctx.strokeStyle = '#00f0ff';
         ctx.shadowColor = '#00f0ff';
-        ctx.shadowBlur = 12;
-        ctx.lineWidth = 4;
+        ctx.shadowBlur = 16;
+        ctx.lineWidth = 4.5;
         ctx.beginPath();
         const startAngle = d.facing === 'left' ? Math.PI * 0.7 : -Math.PI * 0.2;
         const endAngle = startAngle + (d.facing === 'left' ? -Math.PI * 0.8 : Math.PI * 0.8);
-        ctx.arc(0, 0, 32, startAngle, endAngle);
+        ctx.arc(0, 0, 36, startAngle, endAngle);
         ctx.stroke();
         ctx.restore();
       }
@@ -1040,7 +957,7 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
       }
 
       // 6. Dynamic Radial Fog of War Vignette
-      const darkGrad = ctx.createRadialGradient(px, py, 90, px, py, 260);
+      const darkGrad = ctx.createRadialGradient(px, py, 110, px, py, 280);
       darkGrad.addColorStop(0, 'rgba(10, 11, 16, 0)');
       darkGrad.addColorStop(0.7, 'rgba(10, 11, 16, 0.65)');
       darkGrad.addColorStop(1, 'rgba(10, 11, 16, 0.98)');
@@ -1060,7 +977,7 @@ export default function LabyrinthModal({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/90 backdrop-blur-md animate-fadeIn font-sans">
       <div className="relative w-full max-w-6xl h-[92vh] bg-slate-900/95 border border-slate-700/80 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
         
-        {/* Top Dark Fantasy Roguelite HUD Plate */}
+        {/* Top Dark Fantasy Roguelite HUD Plate (Matches Screenshot) */}
         <div className="flex items-center justify-between p-3.5 border-b border-slate-800 bg-slate-950/80 shrink-0">
           
           {/* Top-Left: Player Stats (Matches Screenshot) */}
