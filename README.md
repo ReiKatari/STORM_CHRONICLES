@@ -1,345 +1,249 @@
-<p align="center">
-  <img src="logo.png" alt="STORM CHRONICLES" width="128" height="128"/>
-</p>
+<div align="center">
+  <img src="logo.png" alt="STORM CHRONICLES" width="160" height="160">
+  <h1>STORM CHRONICLES</h1>
+  <p><em>Тёмно-фэнтезийная ролевая рогалик-игра «Хроники Бездны»: 10 классов героев, 24 локации и подземелья, бестиарий, кузница, руны, алхимия, питомцы, Бесконечная Башня и Лабиринт.</em></p>
+  <p>
+    <img src="https://img.shields.io/badge/Genre-Dark_Fantasy_Roguelike_RPG-A855F7?style=for-the-badge" alt="Genre">
+    <img src="https://img.shields.io/badge/React-19-00E5FF?style=for-the-badge&logo=react&logoColor=white" alt="React">
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+    <img src="https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+    <img src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+    <img src="https://img.shields.io/badge/STORM-ECOSYSTEM-EC4899?style=for-the-badge" alt="STORM Ecosystem">
+  </p>
+</div>
 
-<h1 align="center">STORM CHRONICLES</h1>
+---
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Stack-TypeScript-3b82f6?style=for-the-badge&logo=typescript&logoColor=white" alt="Stack TypeScript"/>
-  <img src="https://img.shields.io/badge/Frontend-React_%2B_Vite_%2B_Tailwind_CSS-06b6d4?style=for-the-badge&logo=html5&logoColor=white" alt="Frontend React + Vite + Tailwind CSS"/>
-  <img src="https://img.shields.io/badge/Graphs-React_Flow_%2B_Cytoscape_%2B_D3-8b5cf6?style=for-the-badge" alt="Graphs React Flow + Cytoscape + D3"/>
-  <img src="https://img.shields.io/badge/Storage-SQLite_%2B_IndexedDB_%2B_JSON-10b981?style=for-the-badge" alt="Storage SQLite + IndexedDB + JSON"/>
-  <img src="https://img.shields.io/badge/Platform-Windows_%2F_Linux_%2F_macOS_%2F_Web-6366f1?style=for-the-badge" alt="Platform Windows / Linux / macOS / Web"/>
-  <img src="https://img.shields.io/badge/Ecosystem-STORM_SOFT-a855f7?style=for-the-badge" alt="Ecosystem STORM SOFT"/>
-</p>
+## Об игре
 
-## Описание
+**STORM CHRONICLES** (**«Рогалик: Хроники Бездны»**) - это браузерная и настольная тёмно-фэнтезийная ролевая игра в жанре roguelike / action-idle RPG из экосистемы **STORM**. Игрок создаёт героя одного из десяти классов, исследует 24 опасных биома и подземелья, сражается с ордами монстров и эпическими боссами, собирает легендарное снаряжение, инкрустирует руны, варит зелья и штурмует Бесконечную Башню и Лабиринт.
 
-**STORM CHRONICLES** - интерактивная графическая энциклопедия, таймлайн-менеджер и база знаний для документирования игровых вселенных, комплексных сюжетов, персонажей, фракций и хронологии событий. Приложение построено на TypeScript, React, Radix UI, Tailwind CSS и Vite и позволяет наглядно визуализировать ветвящиеся сюжетные линии, канонические события, временные шкалы и графы взаимосвязей в полностью автономном режиме.
+## Игровые особенности
 
-## Происхождение и форки
-
-**STORM CHRONICLES** - оригинальная разработка в рамках экосистемы STORM SOFT.
+- **10 уникальных классов героев:** Паладин Светлого Ордена, Некромант, Астральный Архимаг, Теневой Ассасин, Яростный Берсерк, Рейнджер, Друид, Техномаг-Инженер, Монах Нефритового Святилища и Падший Рыцарь Смерти - каждый со своими ветками талантов, умениями, стартовой экипировкой и предысторией.
+- **24 локации, скрытые миры и подземелья:** 12 сюжетных зон (от *Зелёных холмов* и *Тёмного леса* до *Замка Проклятых*, *Бездны Океана*, *Астрального разлома* и *Ядра Бездны*), 4 скрытых мира (*Эдемский Сад*, *Сокровищница Гномов*, *Цитадель Хаоса*, *Небесный Престол*) и 8 подземелий (*Склизкое Логово*, *Крипта Костей*, *Башня Мага*, *Гробница Вампира*, *Святилище Богов* и др.).
+- **Боевая система и Бестиарий:** динамические сражения на `CombatCanvas` с боевой консолью, горячей панелью навыков, особыми механиками боссов (от *Короля Гоблинов Гнуса* и *Архилича Малзахара* до *Владыки Бездны Абаддона* и *Творца Вселенной*) и рангами мастерства Бестиария.
+- **Прогрессия, ремёсла и активности:** Кузница и улучшение предметов, инкрустация рун и самоцветов, Алхимия с выращиванием трав, боевые питомцы, квесты, мировые события, экспедиции, Бесконечная Башня, Лабиринт, Торговец, Колесо Фортуны с колодой Таро, ежедневные награды и косметика.
+- **Локальные сохранения:** прогресс автоматически сохраняется локально без обязательной регистрации и внешних серверов.
 
 ## Описание технологического стека
 
-- **Языки программирования**: TypeScript и JavaScript (Node.js).
-- **Интерфейс и сборка**: React, Radix UI, Tailwind CSS, Lucide Icons, React Hook Form и Vite.
-- **Графы и диаграммы**: React Flow, Cytoscape.js и D3.js для интерактивных узловых сетей и визуализации данных.
-- **Хранилище и качество кода**: SQLite, IndexedDB с поддержкой JSON-схем, а также ESLint для статического анализа.
+- **Игровой интерфейс и рендер:** React 19, TypeScript, HTML5 Canvas (`CombatCanvas`), Tailwind CSS, Radix UI (`shadcn`).
+- **Игровой движок и состояние:** модульная логика в `src/game/` (боевой цикл, генерация лута, бестиарий, древа талантов, алхимия, руны, звук и локальное хранилище).
+- **Сборка и запуск:** Vite 7, PostCSS, ESLint.
 
-## Ключевые возможности
+## Сборка и запуск игры
 
-- **Интерактивные временные шкалы**: создание многоуровневых масштабируемых таймлайнов с фильтрацией по эпохам, персонажам и локациям.
-- **Графы взаимосвязей**: визуализация древа отношений персонажей, фракций и ветвящихся сюжетных линий с помощью узловых диаграмм.
-- **База знаний и вики**: встроенный Markdown-редактор с перекрестными ссылками, карточками сущностей и медиа-галереей.
-- **Интерфейс на компонентах Radix UI**: доступные диалоги, вкладки, выпадающие меню, всплывающие подсказки и формы на базе React Hook Form.
-- **Импорт, экспорт и автономность**: сохранение и перенос базы хроник в JSON, Markdown и PDF с полной поддержкой офлайн-работы.
+```bash
+git clone https://github.com/ReiKatari/STORM_CHRONICLES.git
+cd STORM_CHRONICLES
+npm install
+npm run dev
+```
 
-## Поддерживаемые платформы и форматы
+Для продакшн-сборки:
 
-- **Настольные ОС**: Windows, Linux и macOS (установщик, портативная сборка или локальный запуск).
-- **Веб-платформа**: современные браузеры с поддержкой веб-стандартов и локального хранилища IndexedDB.
+```bash
+npm run build
+npm run preview
+```
 
-## Установка и запуск
-
-- **Готовая сборка (Releases)**: скачайте установочный пакет `Setup.exe` или портативный архив `Portable.zip` из раздела Releases, затем запустите приложение согласно инструкциям в дистрибутиве.
-- **Запуск из исходников**: установите зависимости командой `npm install` и запустите локальный сервер разработки через `npm run dev`.
-- **Сборка и предпросмотр**: соберите производственный бандл командой `npm run build` и проверьте его через `npm run preview`.
-
-## Благодарности
-
-- **Программы и утилиты**: Vite и ESLint для сборки, отладки и контроля качества кода.
-- **Технологии и библиотеки**: команда React Flow (wbkd) за узелковые диаграммы, команда D3.js (Mike Bostock) и Cytoscape.js за визуализацию графов, команда Lucide за векторные иконки, а также Radix UI и React Hook Form.
-- **Форматы и сервисы**: форматы JSON, Markdown, PDF и локальные хранилища SQLite / IndexedDB для автономного хранения хроник.
-- **Дизайн-система и экосистема**: экосистема STORM SOFT и сообщество авторов и исследователей игрового лора за методологии структурирования хроник.
-
-## Локализация и описание на 16 языках
+## Локализация (16 языков)
 
 <details>
-<summary><strong>Deutsch</strong></summary>
+<summary><b>Deutsch</b></summary>
 
-<div>
+STORM CHRONICLES (Chroniken des Abgrunds) - ein Dark-Fantasy-Roguelike-RPG mit 10 Heldenklassen, 24 Zonen und Dungeons, Bestiarium, Schmiede, Runen, Alchemie, Begleitern, Endlosturm und Labyrinth.
 
-**Interaktive grafische Enzyklopaedie, Timeline-Manager und Wissensdatenbank zur Dokumentation von Spielwelten, Handlungen und Fraktionen.**
-
-- Mehrstufige, zoombare interaktive Zeitstrahlen mit Filterung nach Epochen, Charakteren und Schauplaetzen.
-- Beziehungsgraphen zur Visualisierung von Charakterverknuepfungen, Fraktionen und verzweigten Handlungsstraengen.
-- Integrierter Markdown-Editor und Wiki-Wissensdatenbank mit Querverweisen und Mediengalerie.
-- Vollstaendiger Offline-Betrieb mit SQLite und IndexedDB sowie Export nach JSON, Markdown und PDF.
-
-Laden Sie Setup.exe oder Portable.zip aus Releases herunter oder starten Sie den Quellcode mit npm install und npm run dev.
-
-</div>
+- 10 einzigartige Heldenklassen (Paladin, Nekromant, Erzmagier, Assassine, Berserker, Waldläufer, Druide, Ingenieur, Mönch, Todesritter) mit eigenen Talentbäumen, Fertigkeiten und Hintergrundgeschichten.
+- 24 handgefertigte Spielzonen: 12 Hauptgebiete von den Grünen Hügeln bis zum Kern des Abgrunds, 4 verborgene Gebiete und 8 Dungeons mit einzigartigen Bossen.
+- Umfangreiche RPG-Systeme: Echtzeit-Kampfleinwand (CombatCanvas), Bestiarium mit Meisterschaftsstufen, Schmiede, Handwerk, Runen- und Edelsteinfassungen, Alchemie, Begleiter, Quests, Expeditionen, Turm, Labyrinth und Tarot-Glücksrad.
+- Start im Browser über Vite und React mit lokaler Spielstandsspeicherung.
 
 </details>
 
 <details>
-<summary><strong>English</strong></summary>
+<summary><b>English</b></summary>
 
-<div>
+STORM CHRONICLES (Chronicles of the Abyss) - a dark-fantasy roguelike RPG featuring 10 hero classes, 24 zones and dungeons, bestiary mastery, forging, rune socketing, alchemy, pets, endless tower, and labyrinth.
 
-**Interactive graphical encyclopedia, timeline manager, and knowledge base for documenting game universes, complex plots, characters, and factions.**
-
-- Multi-level zoomable interactive timelines with filtering by eras, characters, and locations.
-- Relationship graphs visualizing character trees, factions, and branching narrative arcs via node diagrams.
-- Built-in Markdown wiki editor featuring cross-references, entity cards, and a media gallery.
-- Full offline storage via SQLite and IndexedDB with import and export in JSON, Markdown, and PDF.
-
-Download Setup.exe or Portable.zip from Releases, or run from source with npm install followed by npm run dev.
-
-</div>
+- 10 unique hero classes (Paladin, Necromancer, Archmage, Assassin, Berserker, Ranger, Druid, Engineer, Monk, Death Knight), each with dedicated talent trees, active skills, starter gear, and lore.
+- 24 playable zones: 12 main story biomes from Green Hills to the Core of the Abyss, 4 hidden realms (Garden of Eden, Dwarven Vault, Citadel of Chaos, Celestial Throne), and 8 dungeons with bosses and mini-bosses.
+- Deep RPG progression loop: dynamic CombatCanvas battles, bestiary mastery tiers, equipment & forging, rune and gem socketing, herb alchemy, companion pets, quests, expeditions, Endless Tower, Labyrinth, Merchant, and Tarot Wheel of Fortune.
+- Runs directly in modern browsers via React, TypeScript, and Vite with automatic local save persistence.
 
 </details>
 
 <details>
-<summary><strong>Español</strong></summary>
+<summary><b>Español</b></summary>
 
-<div>
+STORM CHRONICLES (Crónicas del Abismo) - un RPG roguelike de fantasía oscura con 10 clases de héroes, 24 zonas y mazmorras, bestiario, forja, runas, alquimia, mascotas, Torre Infinita y Laberinto.
 
-**Enciclopedia grafica interactiva, gestor de lineas temporales y base de conocimiento para documentar universos de juegos, tramas y facciones.**
-
-- Lineas de tiempo interactivas multinivel con zoom y filtros por epocas, personajes y ubicaciones.
-- Grafos de relaciones para visualizar vinculos entre personajes, facciones y arcos narrativos ramificados.
-- Editor Markdown integrado y base de conocimiento tipo wiki con referencias cruzadas y galeria multimedia.
-- Funcionamiento sin conexion sobre SQLite e IndexedDB con importacion y exportacion en JSON, Markdown y PDF.
-
-Descarga Setup.exe o Portable.zip desde Releases, o ejecuta desde el codigo fuente con npm install y npm run dev.
-
-</div>
+- 10 clases de héroe únicas (Paladín, Nigromante, Archimago, Asesino, Berserker, Explorador, Druida, Ingeniero, Monje y Caballero de la Muerte) con árboles de talentos y habilidades propias.
+- 24 zonas de juego: 12 biomas principales, 4 reinos ocultos y 8 mazmorras con jefes épicos.
+- Mecánicas RPG completas: combates en CombatCanvas, bestiario con maestría, forja, engarce de runas y gemas, alquimia, mascotas, misiones, expediciones, Torre, Laberinto y cartas del Tarot.
 
 </details>
 
 <details>
-<summary><strong>Français</strong></summary>
+<summary><b>Français</b></summary>
 
-<div>
+STORM CHRONICLES (Chroniques de l'Abîme) - un jeu de rôle roguelike dark-fantasy offrant 10 classes de héros, 24 zones et donjons, bestiaire, forge, runes, alchimie, familiers, Tour Infinie et Labyrinthe.
 
-**Encyclopedie graphique interactive, gestionnaire de chronologies et base de connaissances pour documenter les univers de jeu et leurs intrigues.**
-
-- Chronologies interactives multiniveaux avec zoom et filtrage par epoques, personnages et lieux.
-- Graphes relationnels pour visualiser les liens entre personnages, factions et arcs narratifs ramifies.
-- Editeur Markdown integre et base wiki avec renvois croises et galerie multimedia.
-- Fonctionnement hors ligne via SQLite et IndexedDB avec import et export en JSON, Markdown et PDF.
-
-Telechargez Setup.exe ou Portable.zip depuis Releases, ou lancez depuis les sources avec npm install puis npm run dev.
-
-</div>
+- 10 classes de héros distinctes (Paladin, Nécromancien, Archimage, Assassin, Berserker, Rôdeur, Druide, Ingénieur, Moine, Chevalier de la Mort) avec arbres de talents et compétences dédiées.
+- 24 zones jouables : 12 biomes principaux, 4 royaumes cachés et 8 donjons peuplés de boss uniques.
+- Progression RPG riche : combats dynamiques CombatCanvas, bestiaire, forge, sertissage de runes et gemmes, alchimie, familiers, quêtes, expéditions, Tour, Labyrinthe et Roue du Tarot.
 
 </details>
 
 <details>
-<summary><strong>Italiano</strong></summary>
+<summary><b>Italiano</b></summary>
 
-<div>
+STORM CHRONICLES (Cronache dell'Abisso) - un gioco di ruolo roguelike dark-fantasy con 10 classi di eroi, 24 zone e dungeon, bestiario, forgia, rune, alchimia, compagni, Torre Infinita e Labirinto.
 
-**Enciclopedia grafica interattiva, gestore di timeline e base di conoscenza per documentare universi di gioco, trame, personaggi e fazioni.**
-
-- Timeline interattive multilivello con zoom e filtri per epoche, personaggi e ambientazioni.
-- Grafi delle relazioni per visualizzare legami tra personaggi, fazioni e trame ramificate.
-- Editor Markdown integrato e wiki interna con riferimenti incrociati e galleria multimediale.
-- Archiviazione offline su SQLite e IndexedDB con importazione ed esportazione in JSON, Markdown e PDF.
-
-Scarica Setup.exe o Portable.zip da Releases, oppure avvia dai sorgenti con npm install e npm run dev.
-
-</div>
+- 10 classi giocabili (Paladino, Negromante, Arcimago, Assassino, Berserker, Ranger, Druido, Ingegnere, Monaco, Cavaliere della Morte) con alberi dei talenti e abilità uniche.
+- 24 zone di gioco: 12 biomi principali, 4 regni segreti e 8 dungeon con boss dedicati.
+- Sistemi RPG completi: battaglie su CombatCanvas, bestiario, forgia, incastonatura di rune e gemme, alchimia, animali da compagnia, missioni, spedizioni, Torre e Labirinto.
 
 </details>
 
 <details>
-<summary><strong>Português (Brasil)</strong></summary>
+<summary><b>Português (Brasil)</b></summary>
 
-<div>
+STORM CHRONICLES (Crônicas do Abismo) - um RPG roguelike de fantasia sombria com 10 classes de heróis, 24 zonas e masmorras, bestiário, forja, runas, alquimia, mascotes, Torre Infinita e Labirinto.
 
-**Enciclopedia grafica interativa, gerenciador de linhas do tempo e base de conhecimento para documentar universos de jogos, enredos e faccoes.**
-
-- Linhas do tempo interativas multinivel com zoom e filtragem por eras, personagens e locais.
-- Grafos de relacionamento para visualizar conexoes entre personagens, faccoes e arcos narrativos ramificados.
-- Editor Markdown integrado e base wiki com referencias cruzadas e galeria de midia.
-- Operacao totalmente offline com SQLite e IndexedDB, alem de importacao e exportacao em JSON, Markdown e PDF.
-
-Baixe o Setup.exe ou Portable.zip em Releases, ou execute a partir do codigo-fonte com npm install e npm run dev.
-
-</div>
+- 10 classes exclusivas (Paladino, Necromante, Arquimago, Assassino, Berserker, Patrulheiro, Druida, Engenheiro, Monge e Cavaleiro da Morte) com árvores de talentos e habilidades próprias.
+- 24 zonas jogáveis: 12 biomas principais, 4 reinos secretos e 8 masmorras com chefes únicos.
+- Sistemas completos de RPG: combates em CombatCanvas, bestiário, forja, encaixe de runas e gemas, alquimia, mascotes, missões, expedições, Torre, Labirinto e cartas de Tarô.
 
 </details>
 
 <details>
-<summary><strong>Tiếng Việt</strong></summary>
+<summary><b>Tiếng Việt</b></summary>
 
-<div>
+STORM CHRONICLES (Biên Niên Sử Vực Thẳm) - tựa game nhập vai roguelike giả tưởng hắc ám với 10 lớp anh hùng, 24 khu vực và hầm ngục, sổ quái vật, lò rèn, cổ ngữ, giả kim, thú cưng, Tháp Vô Tận và Mê Cung.
 
-**Bach khoa toan thu do hoa tuong tac, trinh quan ly dong thoi gian va co so tri thuc de luu tru vu tru game, cot truyen va phe phai.**
-
-- Dong thoi gian tuong tac da tang voi kha nang phong to thu nho va loc theo ky nguyen, nhan vat, dia diem.
-- Bieu do quan he truc quan hoa cay nhan vat, phe phai va cac nhanh cot truyen phan nhanh.
-- Trinh soan thao Markdown tich hop va co so tri thuc wiki voi lien ket cheo cung thu vien media.
-- Hoat dong hoan toan ngoai tuyen qua SQLite va IndexedDB, ho tro nhap xuat JSON, Markdown va PDF.
-
-Tai Setup.exe hoac Portable.zip tu muc Releases, hoac chay tu ma nguon bang npm install va npm run dev.
-
-</div>
+- 10 lớp nhân vật độc đáo (Paladin, Necromancer, Archmage, Assassin, Berserker, Ranger, Druid, Engineer, Monk, Death Knight) với cây tài năng và kỹ năng riêng.
+- 24 khu vực chiến đấu gồm 12 vùng cốt truyện chính, 4 vùng bí mật và 8 hầm ngục cùng các trùm hùng mạnh.
+- Hệ thống nhập vai sâu sắc: chiến đấu CombatCanvas, sổ quái vật, rèn trang bị, khảm cổ ngữ và đá quý, giả kim thuật, thú cưng, nhiệm vụ, thám hiểm, Tháp và Mê Cung.
 
 </details>
 
 <details>
-<summary><strong>Беларуская</strong></summary>
+<summary><b>Беларуская</b></summary>
 
-<div>
+STORM CHRONICLES (Хронікі Бездані) - цёмна-фэнтэзійная ролевая рогалік-гульня з 10 класамі герояў, 24 лакацыямі і падзямеллямі, бестыярыем, кузняй, рунамі, алхіміяй, гадаванцамі, Вежай і Лабірынтам.
 
-**Інтэрактыўная графічная энцыклапедыя, таймлайн-менеджар і база ведаў для дакументавання гульнявых сусветаў і сюжэтаў.**
-
-- Інтэрактыўныя шматузроўневыя часавыя шкалы з маштабаваннем і фільтрацыяй па эпохах, персанажах і лакацыях.
-- Графы ўзаемасувязей для візуалізацыі дрэва адносін персанажаў, фракцый і галінастых сюжэтных ліній.
-- Убудаваны рэдактар Markdown і база ведаў з перакрыжаванымі спасылкамі і медыягалерэяй.
-- Імпарт і экспарт базы ў JSON, Markdown і PDF з поўнай падтрымкай аўтаномнай працы праз SQLite і IndexedDB.
-
-Спампуйце Setup.exe або Portable.zip з раздзела Releases, або запусціце з зыходнага кода праз npm install і npm run dev.
-
-</div>
+- 10 унікальных класаў герояў (Паладзін, Некрамант, Архімаг, Асасін, Берсерк, Рэйнджар, Друід, Інжынер, Манах, Рыцар Смерці) са сваімі галінамі талентаў і навыкамі.
+- 24 гульнявыя зоны: 12 сюжэтных біёмаў, 4 схаваныя лакацыі і 8 падзямелляў з унікальнымі босамі.
+- Глыбокія RPG-механікі: баі на CombatCanvas, бестыярый, кузня, інкрустацыя рун і камянёў, алхімія, гадаванцы, квэсты, экспедыцыі, Вежа, Лабірынт і карты Таро.
 
 </details>
 
 <details>
-<summary><strong>Русский</strong></summary>
+<summary><b>Русский</b></summary>
 
-<div>
+STORM CHRONICLES («Рогалик: Хроники Бездны») - тёмно-фэнтезийная ролевая рогалик-игра с 10 классами героев, 24 локациями и подземельями, бестиарием, кузницей, рунами, алхимией, питомцами, Бесконечной Башней и Лабиринтом.
 
-**Интерактивная графическая энциклопедия, таймлайн-менеджер и база знаний для документирования игровых вселенных, сюжетов, персонажей и фракций.**
-
-- Многоуровневые масштабируемые таймлайны с фильтрацией по эпохам, персонажам и локациям.
-- Графы взаимосвязей персонажей, фракций и ветвящихся сюжетных линий на базе узловых диаграмм.
-- Встроенный Markdown-редактор и вики-база знаний с перекрестными ссылками и медиа-галереей.
-- Полная автономная работа на SQLite и IndexedDB с импортом и экспортом в JSON, Markdown и PDF.
-
-Скачайте Setup.exe или Portable.zip из раздела Releases, либо запустите проект из исходников командами npm install и npm run dev.
-
-</div>
+- 10 уникальных классов героев (Паладин, Некромант, Архимаг, Ассасин, Берсерк, Рейнджер, Друид, Инженер, Монах, Рыцарь Смерти) с собственными ветками талантов, активными умениями, стартовым снаряжением и историей.
+- 24 игровые зоны: 12 основных локаций (от Зелёных холмов до Ядра Бездны), 4 скрытые локации (Эдемский Сад, Сокровищница Гномов, Цитадель Хаоса, Небесный Престол) и 8 подземелий с уникальными боссами.
+- Богатый RPG-геймплей: динамический бой на CombatCanvas с боевой консолью, Бестиарий с рангами мастерства, Кузница и крафт, инкрустация рун и самоцветов, алхимия трав, питомцы, квесты, события, экспедиции, Башня, Лабиринт, торговец и Колесо Фортуны с колодой Таро.
+- Запуск в любом современном браузере через Vite и React с автоматическим локальным сохранением прогресса.
 
 </details>
 
 <details>
-<summary><strong>Українська</strong></summary>
+<summary><b>Українська</b></summary>
 
-<div>
+STORM CHRONICLES (Хроніки Безодні) - темно-фентезійна рольова рогалік-гра з 10 класами героїв, 24 локаціями та підземеллями, бестіарієм, кузнею, рунами, алхімією, улюбленцями, Нескінченною Вежею та Лабіринтом.
 
-**Інтерактивна графічна енциклопедія, таймлайн-менеджер і база знань для документування ігрових всесвітів, сюжетів, персонажів і фракцій.**
-
-- Багаторівневі масштабовані інтерактивні таймлайни з фільтрацією за епохами, персонажами та локаціями.
-- Графи взаємозв'язків для візуалізації зв'язків персонажів, фракцій та розгалужених сюжетних ліній.
-- Вбудований редактор Markdown та вікі-база знань із перехресними посиланнями та медіагалереєю.
-- Повністю автономна робота на SQLite та IndexedDB з імпортом та експортом у JSON, Markdown і PDF.
-
-Завантажте Setup.exe або Portable.zip із розділу Releases або запустіть із вихідного коду через npm install та npm run dev.
-
-</div>
+- 10 унікальних класів героїв (Паладин, Некромант, Архімаг, Асасін, Берсерк, Рейнджер, Друїд, Інженер, Монах, Лицар Смерті) із власними гілками талантів і навичками.
+- 24 ігрові зони: 12 основних біомів, 4 приховані локації та 8 підземель з унікальними босами.
+- Глибокі RPG-системи: бої на CombatCanvas, бестіарій, кузня, інкрустація рун і самоцвітів, алхімія, улюбленці, квести, експедиції, Вежа, Лабіринт і колода Таро.
 
 </details>
 
 <details>
-<summary><strong>اردو</strong></summary>
+<summary><b>اردو</b></summary>
 
 <div dir="rtl">
 
-**گیم کی دنیاؤں، پیچیدہ کہانیوں، کرداروں اور دھڑوں کو دستاویزی شکل دینے کے لیے ایک انٹرایکٹو گرافیکل انسائیکلوپیڈیا اور ٹائم لائن مینیجر۔**
+STORM CHRONICLES (تاریک فینٹسی روگ لائیک RPG گیم) - 10 ہیرو کلاسز، 24 علاقوں اور تہہ خانوں، بیسٹیئری، لوہار خانہ، رُونز، کیمیا گری، پالتو جانوروں، لامتناہی ٹاور اور بھول بھلیاں کے ساتھ۔
 
-- ادوار، کرداروں اور مقامات کے لحاظ سے فلٹرنگ کے ساتھ کثیر سطحی زوم ایبل انٹرایکٹو ٹائم لائنز۔
-- کرداروں، دھڑوں اور پیچیدہ کہانی کی شاخوں کے باہمی روابط دکھانے والے نوڈ گراف۔
-- کراس ریفرنسز اور میڈیا گیلری کے ساتھ بلٹ ان Markdown ایڈیٹر اور وکی نالج بیس۔
-- SQLite اور IndexedDB کے ساتھ مکمل آف لائن کام اور JSON، Markdown اور PDF میں ڈیٹا امپورٹ و ایکسپورٹ۔
-
-Releases سے Setup.exe یا Portable.zip ڈاؤن لوڈ کریں، یا سورس کوڈ سے npm install اور npm run dev کے ذریعے چلائیں۔
+- 10 منفرد ہیرو کلاسز (Paladin، Necromancer، Archmage، Assassin، Berserker، Ranger، Druid، Engineer، Monk، Death Knight) اپنے ٹیلنٹ ٹری اور مہارتوں کے ساتھ۔
+- 24 گیم زونز: 12 بنیادی علاقے، 4 خفیہ دنیائیں اور 8 تہہ خانے طاقتور باسز کے ساتھ۔
+- مکمل RPG گیم پلے: CombatCanvas لڑائیاں، بیسٹیئری، فورج، رُونز اور جواہرات، کیمیا گری، پالتو ساتھی، مہمات، ٹاور اور لیبرنتھ۔
 
 </div>
 
 </details>
 
 <details>
-<summary><strong>العربية</strong></summary>
+<summary><b>العربية</b></summary>
 
 <div dir="rtl">
 
-**موسوعة رسومية تفاعلية ومدير جداول زمنية لتوثيق عوالم الألعاب والقصص والشخصيات والفصائل.**
+STORM CHRONICLES (سجلات الهاوية) - لعبة تقمص أدوار روغلايك فانتازيا مظلمة تضم 10 فئات أبطال و24 منطقة وزنزانة وموسوعة وحوش وحدادة ورونز وخيمياء ومرافقين وبرجا لا نهائيا ومتاهة.
 
-- جداول زمنية تفاعلية متعددة الطبقات مع تصفية حسب العصور والشخصيات والمواقع.
-- رسوم بيانية للعلاقات لتصوير روابط الشخصيات والفصائل ومسارات القصة المتفرعة.
-- محرر Markdown مدمج وقاعدة معرفة ويكي مع روابط متقاطعة ومعرض وسائط.
-- حفظ وتصدير كامل لقاعدة البيانات بصيغ JSON وMarkdown وPDF مع عمل دون اتصال بالإنترنت.
-
-قم بتنزيل حزمة Setup.exe أو Portable.zip من قسم Releases، أو شغّل المشروع من المصدر عبر npm install ثم npm run dev.
+- 10 فئات أبطال فريدة (Paladin وNecromancer وArchmage وAssassin وBerserker وRanger وDruid وEngineer وMonk وDeath Knight) مع أشجار مواهب ومهارات خاصة.
+- 24 منطقة لعب: 12 بيئة رئيسية و4 عوالم مخفية و8 زنزانات بزعماء مميزين.
+- أنظمة RPG متكاملة: معارك CombatCanvas وموسوعة الوحوش والحدادة وترصيع الرونز والأحجار الكريمة والخيمياء والمرافقون والمهام والبرج والمتاهة وبطاقات التاروت.
 
 </div>
 
 </details>
 
 <details>
-<summary><strong>हिन्दी</strong></summary>
+<summary><b>हिन्दी</b></summary>
 
-<div>
+STORM CHRONICLES (अथाह के इतिहास) - एक डार्क-फैंटेसी रोगलाइक RPG गेम जिसमें 10 हीरो क्लास, 24 क्षेत्र और कालकोठरियां, बेस्टियरी, फोर्ज, रून, कीमिया, पालतू साथी, अनंत टॉवर और भूलभुलैया शामिल हैं।
 
-**गेम ब्रह्मांड, जटिल कहानियों, पात्रों और गुटों के दस्तावेज़ीकरण के लिए एक इंटरैक्टिव ग्राफिकल विश्वकोश और टाइमलाइन प्रबंधक।**
-
-- युगों, पात्रों और स्थानों के अनुसार फ़िल्टर करने की सुविधा वाली बहु-स्तरीय ज़ूम करने योग्य इंटरैक्टिव टाइमलाइन।
-- पात्रों, गुटों और जटिल कहानी की शाखाओं के आपसी संबंध दिखाने वाले नोड ग्राफ।
-- क्रॉस-रेफरेंस और मीडिया गैलरी के साथ बिल्ट-इन Markdown संपादक और विकी ज्ञानकोश।
-- SQLite और IndexedDB के साथ पूर्ण ऑफ़लाइन कार्य तथा JSON, Markdown और PDF में डेटा आयात-निर्यात।
-
-Releases से Setup.exe या Portable.zip डाउनलोड करें, या सोर्स कोड से npm install और npm run dev चलाकर शुरू करें।
-
-</div>
+- 10 अद्वितीय हीरो क्लास (Paladin, Necromancer, Archmage, Assassin, Berserker, Ranger, Druid, Engineer, Monk, Death Knight) अपनी टैलेंट ट्री और कौशलों के साथ।
+- 24 खेल क्षेत्र: 12 मुख्य बायोम, 4 गुप्त लोक और 8 कालकोठरियां शक्तिशाली बॉस के साथ।
+- गहन RPG सिस्टम: CombatCanvas युद्ध, बेस्टियरी मास्टरी, फोर्ज व क्राफ्टिंग, रून और रत्न, कीमिया, पालतू साथी, अभियान, टॉवर और भूलभुलैया।
 
 </details>
 
 <details>
-<summary><strong>বাংলা</strong></summary>
+<summary><b>বাংলা</b></summary>
 
-<div>
+STORM CHRONICLES (অতল গহ্বরের উপাখ্যান) - একটি ডার্ক-ফ্যান্টাসি রোগলাইক RPG গেম, যেখানে রয়েছে ১০টি হিরো ক্লাস, ২৪টি অঞ্চল ও অন্ধকূপ, বেস্টিয়ারি, ফোর্জ, রুন, অ্যালকেমি, পোষা সঙ্গী, অসীম টাওয়ার ও গোলকধাঁধা।
 
-**গেম ইউনিভার্স, জটিল কাহিনি, চরিত্র এবং গোষ্ঠী নথিভুক্ত করার জন্য একটি ইন্টারঅ্যাক্টিভ গ্রাফিক্যাল এনসাইক্লোপিডিয়া ও টাইমলাইন ম্যানেজার।**
-
-- যুগ, চরিত্র এবং অবস্থান অনুযায়ী ফিল্টারিংসহ বহু-স্তরের ইন্টারঅ্যাক্টিভ টাইমলাইন তৈরি।
-- চরিত্র, দল এবং শাখা-প্রশাখাযুক্ত কাহিনির সম্পর্ক দেখাতে নোড-ভিত্তিক রিলেশনশিপ গ্রাফ।
-- ক্রস-রেফারেন্স ও মিডিয়া গ্যালারিসহ বিল্ট-ইন Markdown সম্পাদক এবং উইকি জ্ঞানভান্ডার।
-- SQLite ও IndexedDB সমর্থনসহ সম্পূর্ণ অফলাইনে JSON, Markdown এবং PDF ফরম্যাটে ডেটা সংরক্ষণ ও রপ্তানি।
-
-Releases বিভাগ থেকে Setup.exe বা Portable.zip ডাউনলোড করুন, অথবা সোর্স থেকে npm install এবং npm run dev চালিয়ে শুরু করুন।
-
-</div>
+- ১০টি অনন্য হিরো ক্লাস (Paladin, Necromancer, Archmage, Assassin, Berserker, Ranger, Druid, Engineer, Monk, Death Knight) নিজস্ব ট্যালেন্ট ট্রি ও দক্ষতাসহ।
+- ২৪টি গেম জোন: ১২টি মূল বায়োম, ৪টি গোপন রাজ্য এবং ৮টি অন্ধকূপ শক্তিশালী বসসহ।
+- গভীর RPG মেকানিক্স: CombatCanvas যুদ্ধ, বেস্টিয়ারি, ফোর্জ, রুন ও রত্ন সংযোজন, অ্যালকেমি, পোষা সঙ্গী, কোয়েস্ট, অভিযান, টাওয়ার এবং গোলকধাঁধা।
 
 </details>
 
 <details>
-<summary><strong>日本語</strong></summary>
+<summary><b>日本語</b></summary>
 
-<div>
+STORM CHRONICLES（深淵のクロニクル） - 10種類のヒーロークラス、24のゾーンとダンジョン、モンスター図鑑、鍛冶、ルーン装着、錬金術、ペット、無限の塔、迷宮を備えたダークファンタジー・ローグライクRPGゲーム。
 
-**ゲームの世界観、複雑なストーリー、キャラクター、勢力、年表を体系化するためのインタラクティブな図解百科事典・タイムライン管理ツール。**
-
-- 時代・キャラクター・ロケーション別のフィルタリングを備えた多層ズーム対応インタラクティブタイムライン。
-- キャラクター関係図、勢力図、分岐するストーリーラインを可視化するノードベースの関係グラフ。
-- 相互参照やメディアギャラリーを備えた内蔵MarkdownエディタおよびWiki型ナレッジベース。
-- SQLiteとIndexedDBによる完全オフライン動作と、JSON・Markdown・PDF形式でのインポートおよびエクスポート。
-
-ReleasesからSetup.exeまたはPortable.zipをダウンロードするか、ソースからnpm installとnpm run devで起動してください。
-
-</div>
+- 固有のタレントツリーとスキルを持つ10種類のヒーロークラス（パラディン、ネクロマンサー、アークメイジ、アサシン、バーサーカー、レンジャー、ドルイド、エンジニア、モンク、デスナイト）。
+- 24のプレイ可能エリア：12のメインバイオーム、4つの隠し領域、8つのダンジョンと個性豊かなボス戦。
+- 奥深いRPGシステム：CombatCanvasバトル、図鑑マスタリー、鍛冶とクラフト、ルーン・宝石装着、錬金術、ペット、クエスト、遠征、無限の塔、迷宮、タロットルーレット。
 
 </details>
 
 <details>
-<summary><strong>简体中文</strong></summary>
+<summary><b>简体中文</b></summary>
 
-<div>
+STORM CHRONICLES（深渊编年史）- 一款暗黑奇幻肉鸽 RPG 游戏，包含 10 大英雄职业、24 个探索区域与地下城、怪物图鉴、锻造、符文镶嵌、炼金术、宠物伙伴、无尽之塔与迷宫玩法。
 
-**用于记录游戏世界观、复杂剧情、角色、派系与事件编年史的交互式图形百科全书、时间线管理器与知识库。**
-
-- 支持按时代、角色与地点筛选的多层级可缩放交互式时间线。
-- 基于节点图的关系网络可视化，清晰呈现角色关联、派系结构与分支剧情线。
-- 内置 Markdown 编辑器与 Wiki 知识库，支持交叉引用、条目卡片与媒体画廊。
-- 依托 SQLite 与 IndexedDB 实现完全离线运行，并支持 JSON、Markdown 与 PDF 导入导出。
-
-从 Releases 下载 Setup.exe 或 Portable.zip 安装运行，或通过源码执行 npm install 与 npm run dev 启动。
-
-</div>
+- 10 种独特英雄职业（圣骑士、死灵法师、大法师、刺客、狂战士、游侠、德鲁伊、工程师、武僧、死亡骑士），均拥有专属天赋树、主动技能与背景故事。
+- 24 个可探索区域：12 个主线生态区、4 个隐藏秘境与 8 个地下城及专属首领。
+- 丰富的 RPG 养成系统：CombatCanvas 实时战斗、怪物图鉴精通、装备锻造、符文与宝石镶嵌、草药炼金、宠物、任务、远征、无尽之塔、迷宫与塔罗幸运轮盘。
 
 </details>
+
+## Безопасность и приватность
+
+- Политика безопасности: [SECURITY.md](SECURITY.md)
+- Политика приватности: [PRIVACY.md](PRIVACY.md)
+- Сторонние компоненты: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+
+## Благодарности и экосистема
+
+- Разработка и издание: **STORM TEAM** ([ReiKatari](https://github.com/ReiKatari))
+- Официальный портал и зеркало релизов: [stormgamesworld.ru](https://stormgamesworld.ru)
